@@ -1,55 +1,55 @@
 import React from 'react'
+import { FaArrowRight } from 'react-icons/fa6'
+import { unwrap, getCoverUrl, getReadingTime, formatArticleDate } from './articleUtils'
 
+// One card per article. The whole card is a single button, so it can be
+// clicked or tapped anywhere and reached with the keyboard.
+// Width comes from the parent: a grid cell on /blog, a fixed-width slot in
+// the home page's horizontal scroller.
 export default function ArticleCard({ data, onClick }) {
-  // Get article slug (we're using slug instead of ID now)
-  const articleSlug = data.slug || data.attributes?.slug;
-  
-  // Get article data - handle both flat and nested structures
-  const a = data.attributes ?? data;
-  
-  // Get cover URL - handle different possible structures
-  const coverUrl = a.cover?.url 
-    ?? a.cover?.data?.attributes?.url 
-    ?? a.cover?.data?.url;
-
-  // Get date - fix the syntax error by grouping properly
-  const articleDate = a.publishedAt || data.publishedAt || (a.createdAt ?? data.createdAt);
+  const a = unwrap(data);
+  const coverUrl = getCoverUrl(data);
+  const minutes = getReadingTime(data);
+  const date = formatArticleDate(data, { month: 'short', day: 'numeric', year: 'numeric' });
 
   return (
-    <div className="bg-white overflow-hidden w-80 flex-shrink-0 flex flex-col gap-20">
-      {/* Article Header */}
-      <div className="p-4">
-        <div className="flex items-center text-xs text-gray-500 mb-2">
-          <span>Article</span>
-          <span className="mx-2">•</span>
-          <span>{new Date(articleDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</span>
-        </div>
-        <h2 className="font-bold text-lg mb-3 leading-tight">{a.title || data.title}</h2>
-        <p className="text-sm text-gray-600 leading-relaxed">{a.description || data.description}</p>
+    <button
+      type="button"
+      onClick={() => onClick(a.slug)}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-coffee/30 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-coffee/20"
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-amber-50">
+        {coverUrl ? (
+          <img
+            src={coverUrl}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="h-full w-full bg-gradient-to-br from-amber-100 to-coffee-light/40" />
+        )}
       </div>
 
-      {/* Article Footer */}
-      <div className="p-4">
-        <button
-          className="flex items-center text-xs text-gray-500 mb-5"
-          onClick={() => {
-            console.log('Button clicked - Passing slug:', articleSlug);
-            onClick(articleSlug);
-          }}
-        >
-          Read An Article →
-        </button>
-        
-        {coverUrl ? 
-          <img 
-          src={coverUrl.startsWith('http') ? coverUrl : `${process.env.REACT_APP_STRAPI_URL}${coverUrl}`}
-            alt={a.title || data.title || 'Article cover'} 
-            className="w-full h-48 object-cover rounded" 
-          /> 
-          : 
-          <div className="w-full h-48 bg-gray-200 rounded" />
-        }
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <p className="mb-3 flex flex-wrap items-center gap-x-2 text-xs font-medium uppercase tracking-wide text-coffee-light">
+          {date && <span>{date}</span>}
+          {date && minutes && <span aria-hidden="true">·</span>}
+          {minutes && <span>{minutes} min read</span>}
+        </p>
+        <h2 className="mb-3 font-serif text-xl leading-snug text-slate-900 transition-colors duration-200 group-hover:text-coffee">
+          {a.title}
+        </h2>
+        {a.description && (
+          <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-slate-600">
+            {a.description}
+          </p>
+        )}
+        <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-coffee">
+          Read article
+          <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
       </div>
-    </div>
+    </button>
   )
 }

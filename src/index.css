@@ -24,6 +24,18 @@ code {
 @tailwind utilities;
 
 
+/* Article tables scroll sideways on narrow screens instead of widening the page */
+.article-body .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 2em 0;
+  border: 1px solid #f1e7da;
+  border-radius: 0.75rem;
+}
+.article-body .table-scroll table {
+  margin: 0;
+}
+
 @layer components {
   .table-header {
     @apply 

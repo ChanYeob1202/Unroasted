@@ -58,13 +58,14 @@ export default function BlogPreviewSection({ articles = [], loading = false, err
           </div>
 
           {/* Articles Grid/Scroll */}
-          <div className="flex gap-8 overflow-x-auto pb-4 scrollbar-hide">
+          <div className="flex gap-6 overflow-x-auto pb-6 pt-2 px-1 scrollbar-hide">
             {articles.map((article) => (
-              <ArticleCard
-                key={article.id}
-                data={article}
-                onClick={openArticle}
-              />
+              <div key={article.id} className="w-72 sm:w-80 flex-shrink-0">
+                <ArticleCard
+                  data={article}
+                  onClick={openArticle}
+                />
+              </div>
             ))}
           </div>
 
@@ -72,7 +73,7 @@ export default function BlogPreviewSection({ articles = [], loading = false, err
           <div className="text-center mt-12">
             <button
               onClick={() => navigate('/blog')}
-              className="px-6 py-3  text-gray-700 border  rounded-lg hover:bg-amber-700 transition-colors duration-200 font-medium"
+              className="px-6 py-3 text-coffee border border-coffee/40 rounded-lg hover:bg-coffee hover:text-white hover:border-coffee transition-colors duration-200 font-medium"
             >
               View All Articles
             </button>
