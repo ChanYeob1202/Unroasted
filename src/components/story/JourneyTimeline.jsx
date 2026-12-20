@@ -7,6 +7,7 @@ export default function JourneyTimeline() {
         { year: '2019', title: 'First Steps', description: 'Started at Coffee Coffee in Larchmont Village' },
         { year: '2022', title: 'Specialty Coffee', description: 'Joined 6xs Coffee, diving deep into specialty coffee' },
         { year: '2024', title: 'Digital Journey', description: 'Building this platform combining tech and coffee' },
+        { year: '2024', title: 'General Manager', description: 'Leading and training a team of 15–20 at RNY Coffee Studio in Los Angeles' },
         { year: '2025', title: 'Management & Consulting', description: 'Managing and consulting at One:Escape Coffee' }
       ];
     
@@ -20,7 +21,7 @@ export default function JourneyTimeline() {
             {/* Timeline events */}
             {events.map((event, index) => (
               <motion.div
-                key={event.year}
+                key={`${event.year}-${event.title}`}
                 initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
