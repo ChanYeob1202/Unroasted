@@ -15,6 +15,10 @@ const journeySteps = [
   {
     title: "One:Escape Coffee",
     content: "Joined as an opening team member and manager, playing a pivotal role in shaping the café's identity. Led the development of our signature menu, established coffee quality standards, and built a training program for our team. As a consultant, I've been instrumental in setting up our coffee program, from equipment selection to workflow optimization, ensuring we deliver exceptional coffee experiences to our community."
+  },
+  {
+    title: "RNY Coffee Studio (Los Angeles)",
+    content: "In October 2024, I became the general manager of RNY Coffee Studio, where I lead and train a team of 15 to 20 and run the café's daily operations, from quality control and sales to marketing and social media. I also built the café's website myself, so customers can easily find us, learn about our coffee, and order online. Training new baristas here is what shaped UnRoasted: instead of explaining the same fundamentals to every new hire, I wrote them down so they can read the basics before their first shift on bar."
   }
 ];
 
